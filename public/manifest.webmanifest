@@ -1,0 +1,16 @@
+{
+  "name": "My Calorie",
+  "short_name": "My Calorie",
+  "description": "Apple Fitness-inspired Indian & global AI calorie, macro, sleep, and workout tracker.",
+  "start_url": "/app",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

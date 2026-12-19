@@ -1,0 +1,677 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background-color: var(--apple-bg);
+    color: var(--apple-label);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family:
+      -apple-system,
+      BlinkMacSystemFont,
+      "SF Pro Display",
+      "SF Pro Text",
+      "Inter",
+      system-ui,
+      sans-serif;
+    background-color: var(--apple-bg);
+    color: var(--apple-label);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+    min-height: 100vh;
+  }
+
+  .font-rounded {
+    font-family:
+      ui-rounded,
+      "SF Pro Rounded",
+      -apple-system,
+      BlinkMacSystemFont,
+      "Plus Jakarta Sans",
+      system-ui,
+      sans-serif;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--apple-blue);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums-strict {
+  font-variant-numeric: tabular-nums;
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* ==========================================================================
+   Zerowing Liquid Glass (https://zerowing.in/glass) + Apple HIG Fallbacks
+   When <liquid-glass> WebGL engine defines, [glass] surfaces become transparent
+   so ray-traced refraction and IOR lens depth render cleanly.
+   ========================================================================== */
+
+liquid-glass {
+  display: block;
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  color: var(--apple-label);
+  background-color: transparent;
+}
+
+liquid-glass.liquid-glass-viewport {
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.liquid-glass-scroll {
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+
+liquid-glass::part(fallback) {
+  display: none;
+}
+
+/* Keep <liquid-glass> WebGL canvas hidden until theme-accurate NeuralNoise frame is piped */
+liquid-glass[data-source="neural"]:not([data-piped="true"])::part(canvas) {
+  opacity: 0 !important;
+}
+
+liquid-glass[data-source="neural"][data-piped="true"]::part(canvas) {
+  opacity: 1;
+}
+
+/* Base CSS Fallback Surfaces (pre-upgrade / offline / non-[glass] elements) */
+.apple-card,
+.ios-glass-card {
+  position: relative;
+  background-color: var(--glass-card-bg);
+  -webkit-backdrop-filter: blur(28px) saturate(190%) brightness(1.06);
+  backdrop-filter: blur(28px) saturate(190%) brightness(1.06);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-card);
+  box-shadow:
+    inset 0 1px 0 var(--glass-specular-top),
+    inset 0 -1px 0 var(--glass-specular-bottom),
+    0 14px 36px rgba(0, 0, 0, 0.45);
+  transition:
+    border-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Zerowing Ray-Traced Glass Properties for Cards */
+[glass].ios-glass-card {
+  --glass-tint: rgba(18, 20, 26, 0.24);
+  --glass-depth: 1.15;
+  --glass-dome: 0.9;
+  --glass-ior: 1.42;
+  --glass-frost: 0.1;
+  --glass-pull: 0;
+  --glass-press: 1.015;
+  --glass-shadow: 0.5;
+  --glass-chroma: 0.008;
+}
+
+/* Zerowing Ray-Traced Glass Properties for Floating Bars / Capsule Nav */
+.ios-glass-bar {
+  background-color: var(--glass-bar-bg);
+  -webkit-backdrop-filter: blur(36px) saturate(210%) brightness(1.08);
+  backdrop-filter: blur(36px) saturate(210%) brightness(1.08);
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 12px 34px rgba(0, 0, 0, 0.55);
+}
+
+[glass].ios-glass-bar {
+  --glass-tint: rgba(14, 16, 22, 0.3);
+  --glass-depth: 1.25;
+  --glass-dome: 1;
+  --glass-ior: 1.44;
+  --glass-frost: 0.12;
+  --glass-pull: 0;
+  --glass-press: 1.02;
+  --glass-shadow: 0.55;
+  --glass-chroma: 0.009;
+}
+
+/* Interactive Liquid Glass Pill / Button */
+.ios-glass-pill {
+  background-color: var(--glass-pill-bg);
+  -webkit-backdrop-filter: blur(20px) saturate(185%);
+  backdrop-filter: blur(20px) saturate(185%);
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 4px 14px rgba(0, 0, 0, 0.28);
+  transition:
+    background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ios-glass-pill:hover:not(:disabled) {
+  background-color: var(--glass-pill-bg-hover);
+  border-color: var(--glass-border-strong);
+}
+
+.ios-glass-pill:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+[glass].ios-glass-pill {
+  --glass-tint: rgba(255, 255, 255, 0.08);
+  --glass-depth: 1.35;
+  --glass-dome: 1.1;
+  --glass-ior: 1.46;
+  --glass-frost: 0.06;
+  --glass-pull: 0;
+  --glass-press: 1.045;
+  --glass-shadow: 0.45;
+  --glass-chroma: 0.01;
+}
+
+/* Prominent Blue Liquid Glass Button */
+.ios-glass-prominent {
+  background-color: rgba(10, 132, 255, 0.84);
+  -webkit-backdrop-filter: blur(20px) saturate(190%);
+  backdrop-filter: blur(20px) saturate(190%);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.42),
+    0 8px 22px rgba(10, 132, 255, 0.28);
+  transition:
+    background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 180ms ease;
+}
+
+.ios-glass-prominent:hover:not(:disabled) {
+  background-color: rgba(30, 144, 255, 0.92);
+}
+
+.ios-glass-prominent:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+[glass].ios-glass-prominent {
+  --glass-tint: rgba(10, 132, 255, 0.54);
+  --glass-depth: 1.4;
+  --glass-dome: 1.15;
+  --glass-ior: 1.48;
+  --glass-frost: 0.05;
+  --glass-pull: 0;
+  --glass-press: 1.05;
+  --glass-shadow: 0.5;
+  --glass-chroma: 0.01;
+}
+
+/* Native iOS Liquid Glass Modal Sheet / Slide-Over Drawer */
+.ios-glass-sheet {
+  background-color: var(--glass-sheet-bg);
+  -webkit-backdrop-filter: blur(44px) saturate(210%) brightness(1.06);
+  backdrop-filter: blur(44px) saturate(210%) brightness(1.06);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.26),
+    0 24px 64px rgba(0, 0, 0, 0.72);
+}
+
+[glass].ios-glass-sheet {
+  --glass-tint: rgba(20, 22, 28, 0.42);
+  --glass-depth: 1.25;
+  --glass-dome: 0.85;
+  --glass-ior: 1.42;
+  --glass-frost: 0.22;
+  --glass-pull: 0;
+  --glass-press: 1;
+  --glass-shadow: 0.65;
+  --glass-chroma: 0.008;
+}
+
+/*
+ * Crucial Zerowing integration rule:
+ * Once <liquid-glass> is running WebGL, keep non-floating [glass] surfaces
+ * transparent so the ray-traced liquid glass layer renders cleanly beneath text.
+ * Floating/sticky .ios-glass-bar overlays retain frosted translucency so cards
+ * scrolling underneath remain cleanly separated and legible.
+ */
+liquid-glass:not([data-renderer="webgl"]) {
+  isolation: auto;
+}
+
+liquid-glass[data-renderer="webgl"]:not([data-source="neural"]) [glass]:not(.ios-glass-bar),
+liquid-glass[data-renderer="webgl"][data-source="neural"][data-piped="true"] [glass]:not(.ios-glass-bar) {
+  background-color: transparent !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  box-shadow: none !important;
+}
+
+html.light liquid-glass[data-renderer="webgl"][data-piped="true"] [glass].ios-glass-card {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    inset 0 -1px 0 rgba(28, 25, 23, 0.08),
+    0 10px 28px rgba(24, 24, 27, 0.09),
+    0 1px 3px rgba(24, 24, 27, 0.05) !important;
+}
+
+html.light liquid-glass[data-renderer="webgl"][data-piped="true"] [glass].ios-glass-pill {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.88),
+    inset 0 -1px 0 rgba(28, 25, 23, 0.07),
+    0 4px 12px rgba(24, 24, 27, 0.08) !important;
+}
+
+liquid-glass[data-renderer="webgl"] [glass].ios-glass-bar {
+  background-color: rgba(16, 17, 23, 0.82) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(190%) !important;
+  backdrop-filter: blur(28px) saturate(190%) !important;
+}
+
+html.light liquid-glass[data-renderer="webgl"] [glass].ios-glass-bar {
+  background-color: rgba(255, 255, 255, 0.78) !important;
+  -webkit-backdrop-filter: blur(32px) saturate(200%) !important;
+  backdrop-filter: blur(32px) saturate(200%) !important;
+}
+
+/* Avoid nested backdrop-filter inside .ios-glass-bar (prevents Chromium blur disabling) */
+.ios-glass-bar .ios-glass-pill {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/*
+ * Override liquid-glass.js's injected fallback rule (specificity 0,2,1) so
+ * pre-upgrade, offline, un-piped transition frames, or webglcontextlost states
+ * keep Apple HIG surfaces intact.
+ */
+liquid-glass:not([data-renderer="webgl"]) [glass].ios-glass-card,
+liquid-glass[data-source="neural"]:not([data-piped="true"]) [glass].ios-glass-card {
+  background: var(--glass-card-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    inset 0 1px 0 var(--glass-specular-top),
+    inset 0 -1px 0 var(--glass-specular-bottom),
+    0 14px 36px rgba(0, 0, 0, 0.45);
+  -webkit-backdrop-filter: blur(28px) saturate(190%) brightness(1.06);
+  backdrop-filter: blur(28px) saturate(190%) brightness(1.06);
+}
+
+html.light liquid-glass:not([data-renderer="webgl"]) [glass].ios-glass-card,
+html.light liquid-glass[data-source="neural"]:not([data-piped="true"]) [glass].ios-glass-card {
+  box-shadow:
+    inset 0 1px 0 var(--glass-specular-top),
+    0 10px 28px rgba(24, 24, 27, 0.08);
+}
+
+liquid-glass:not([data-renderer="webgl"]) [glass].ios-glass-bar,
+liquid-glass[data-source="neural"]:not([data-piped="true"]) [glass].ios-glass-bar {
+  background: var(--glass-bar-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 12px 34px rgba(0, 0, 0, 0.55);
+  -webkit-backdrop-filter: blur(36px) saturate(210%) brightness(1.08);
+  backdrop-filter: blur(36px) saturate(210%) brightness(1.08);
+}
+
+html.light liquid-glass:not([data-renderer="webgl"]) [glass].ios-glass-bar,
+html.light liquid-glass[data-source="neural"]:not([data-piped="true"]) [glass].ios-glass-bar {
+  box-shadow: 0 8px 24px rgba(24, 24, 27, 0.09);
+}
+
+liquid-glass:not([data-renderer="webgl"]) [glass].ios-glass-pill,
+liquid-glass[data-source="neural"]:not([data-piped="true"]) [glass].ios-glass-pill {
+  background: var(--glass-pill-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 4px 14px rgba(0, 0, 0, 0.28);
+  -webkit-backdrop-filter: blur(20px) saturate(185%);
+  backdrop-filter: blur(20px) saturate(185%);
+}
+
+html.light liquid-glass:not([data-renderer="webgl"]) [glass].ios-glass-pill,
+html.light liquid-glass[data-source="neural"]:not([data-piped="true"]) [glass].ios-glass-pill {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 3px 10px rgba(24, 24, 27, 0.08);
+}
+
+liquid-glass:not([data-renderer="webgl"]) [glass].ios-glass-prominent,
+liquid-glass[data-source="neural"]:not([data-piped="true"]) [glass].ios-glass-prominent {
+  background: rgba(10, 132, 255, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.42),
+    0 8px 22px rgba(10, 132, 255, 0.28);
+  -webkit-backdrop-filter: blur(20px) saturate(190%);
+  backdrop-filter: blur(20px) saturate(190%);
+}
+
+/* Nested Inset Glass Well (inside cards, no [glass] slot consumed) */
+.apple-surface,
+.ios-glass-surface {
+  background-color: var(--glass-surface-bg);
+  border: 1px solid var(--glass-border-subtle);
+  border-radius: var(--radius-control);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09);
+}
+
+/* Crisp Glass Input Field */
+.ios-glass-input {
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.28);
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.ios-glass-input:focus,
+.ios-glass-input:focus-within {
+  background-color: rgba(255, 255, 255, 0.09);
+  border-color: rgba(10, 132, 255, 0.85);
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.24),
+    0 0 0 3px rgba(10, 132, 255, 0.22);
+}
+
+/* Crisp Glass Pulse Skeleton */
+@keyframes apple-skeleton-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.75;
+  }
+}
+
+.apple-skeleton {
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  animation: apple-skeleton-pulse 1.3s ease-in-out infinite;
+}
+
+/* Clean Scrollbars */
+.studio-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+.studio-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.18);
+  border-radius: 9999px;
+}
+.studio-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Warm Alabaster Light Theme utility adaptations (zero color gradients) */
+html.light body,
+html.light .bg-black {
+  background-color: var(--apple-bg) !important;
+  color: var(--apple-label) !important;
+}
+
+html.light .text-white,
+html.light .text-white\/90 {
+  color: var(--apple-label) !important;
+}
+
+html.light .hover\:text-white:hover {
+  color: var(--apple-label) !important;
+}
+
+html.light .text-on-accent,
+html.light .text-on-accent * {
+  color: #ffffff !important;
+}
+
+html.light ::selection {
+  background-color: rgba(0, 102, 204, 0.22);
+  color: var(--apple-label);
+}
+
+html.light .text-\[\#98989F\],
+html.light .text-\[\#A8A8B3\],
+html.light .text-\[\#AEAEB2\],
+html.light .text-\[\#D1D1D6\],
+html.light .text-\[\#E5E5EA\] {
+  color: var(--apple-label-secondary) !important;
+}
+
+html.light .text-\[\#6E6E73\],
+html.light .text-\[\#8E8E98\],
+html.light .text-white\/35,
+html.light .text-white\/40,
+html.light .text-white\/50 {
+  color: var(--apple-label-tertiary) !important;
+}
+
+/* WCAG-AA Light Theme accent ink mappings over frosted alabaster surfaces */
+html.light .text-\[\#FA114F\] {
+  color: var(--fitness-move) !important;
+}
+
+html.light .text-\[\#92E82A\] {
+  color: var(--fitness-exercise) !important;
+}
+
+html.light .text-\[\#00D4FF\] {
+  color: var(--fitness-stand) !important;
+}
+
+html.light .text-\[\#0A84FF\] {
+  color: var(--apple-blue) !important;
+}
+
+html.light .text-\[\#30D158\] {
+  color: var(--apple-green) !important;
+}
+
+html.light .text-\[\#FF9F0A\] {
+  color: var(--apple-orange) !important;
+}
+
+html.light .text-\[\#BF5AF2\] {
+  color: var(--apple-purple) !important;
+}
+
+html.light .text-\[\#FF453A\],
+html.light .text-\[\#FF6961\] {
+  color: var(--apple-red) !important;
+}
+
+html.light .text-\[\#FFD60A\] {
+  color: var(--apple-yellow) !important;
+}
+
+html.light .apple-skeleton {
+  background-color: rgba(24, 24, 27, 0.06);
+  border-color: rgba(24, 24, 27, 0.08);
+}
+
+html.light .studio-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(24, 24, 27, 0.2);
+}
+
+html.light .ios-glass-card,
+html.light .apple-card {
+  box-shadow:
+    inset 0 1px 0 var(--glass-specular-top),
+    0 10px 28px rgba(24, 24, 27, 0.08);
+}
+
+html.light .ios-glass-pill {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 3px 10px rgba(24, 24, 27, 0.08);
+}
+
+/* Warm Frosted Light Theme tuning for Zerowing Liquid Glass WebGL panes */
+html.light [glass].ios-glass-card {
+  --glass-tint: rgba(255, 255, 255, 0.22);
+  --glass-depth: 1.55;
+  --glass-dome: 1.2;
+  --glass-ior: 1.5;
+  --glass-frost: 0.08;
+  --glass-shadow: 0.95;
+  --glass-chroma: 0.016;
+}
+
+html.light .ios-glass-bar {
+  border-color: var(--glass-border);
+  box-shadow: 0 8px 24px rgba(24, 24, 27, 0.09);
+}
+
+html.light [glass].ios-glass-bar {
+  --glass-tint: rgba(255, 255, 255, 0.3);
+  --glass-depth: 1.35;
+  --glass-dome: 1.05;
+  --glass-ior: 1.46;
+  --glass-frost: 0.14;
+  --glass-shadow: 0.9;
+  --glass-chroma: 0.012;
+}
+
+html.light [glass].ios-glass-pill {
+  --glass-tint: rgba(255, 255, 255, 0.24);
+  --glass-depth: 1.45;
+  --glass-dome: 1.15;
+  --glass-ior: 1.5;
+  --glass-frost: 0.06;
+  --glass-shadow: 0.85;
+  --glass-chroma: 0.014;
+}
+
+html.light [glass].ios-glass-prominent {
+  --glass-tint: rgba(10, 132, 255, 0.58);
+  --glass-depth: 1.45;
+  --glass-frost: 0.06;
+  --glass-shadow: 0.75;
+  --glass-chroma: 0.012;
+}
+
+html.light .ios-glass-sheet {
+  border-color: var(--glass-border);
+  box-shadow: 0 20px 50px rgba(24, 24, 27, 0.18);
+}
+
+html.light .ios-glass-input {
+  background-color: rgba(24, 24, 27, 0.045);
+  border-color: rgba(24, 24, 27, 0.14);
+  box-shadow: inset 0 1px 2px rgba(24, 24, 27, 0.06);
+  color: var(--apple-label);
+}
+
+html.light .ios-glass-input:focus,
+html.light .ios-glass-input:focus-within {
+  background-color: rgba(255, 255, 255, 0.92);
+  border-color: var(--apple-blue);
+  box-shadow:
+    inset 0 1px 2px rgba(24, 24, 27, 0.04),
+    0 0 0 3px rgba(0, 102, 204, 0.22);
+}
+
+html.light .ios-glass-prominent,
+html.light .ios-glass-prominent * {
+  color: #ffffff !important;
+}
+
+html.light .bg-white\/\[0\.04\],
+html.light .bg-white\/\[0\.06\],
+html.light .bg-white\/\[0\.07\],
+html.light .bg-white\/\[0\.08\] {
+  background-color: rgba(24, 24, 27, 0.055);
+}
+
+html.light .bg-white\/10,
+html.light .bg-white\/\[0\.13\],
+html.light .bg-white\/\[0\.14\],
+html.light .bg-white\/\[0\.16\] {
+  background-color: rgba(24, 24, 27, 0.09);
+}
+
+html.light .bg-white\/15 {
+  background-color: rgba(24, 24, 27, 0.16);
+}
+
+html.light .bg-white\/20 {
+  background-color: rgba(24, 24, 27, 0.22);
+}
+
+html.light .bg-white\/25 {
+  background-color: rgba(24, 24, 27, 0.24);
+}
+
+html.light .hover\:bg-white\/\[0\.06\]:hover,
+html.light .hover\:bg-white\/\[0\.07\]:hover,
+html.light .hover\:bg-white\/\[0\.08\]:hover,
+html.light .hover\:bg-white\/10:hover,
+html.light .hover\:bg-white\/15:hover,
+html.light .hover\:bg-white\/\[0\.16\]:hover,
+html.light .active\:bg-white\/10:active {
+  background-color: rgba(24, 24, 27, 0.11);
+}
+
+html.light .border-white\/\[0\.07\],
+html.light .border-white\/\[0\.08\],
+html.light .border-white\/\[0\.09\],
+html.light .border-white\/\[0\.1\],
+html.light .border-white\/10,
+html.light .border-white\/\[0\.15\],
+html.light .border-white\/15,
+html.light .border-white\/20,
+html.light .divide-white\/\[0\.08\] > :not(:first-child),
+html.light .divide-white\/\[0\.09\] > :not(:first-child) {
+  border-color: rgba(24, 24, 27, 0.11);
+}
+
+html.light .border-white\/25,
+html.light .border-white\/30 {
+  border-color: rgba(24, 24, 27, 0.16);
+}
+
+html.light .ring-white\/20,
+html.light .ring-white\/25 {
+  --tw-ring-color: rgba(24, 24, 27, 0.18);
+}
+
+html.light select {
+  color-scheme: light !important;
+}
+
+html.light select option {
+  background-color: #ffffff;
+  color: #18181b;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html,
+  .liquid-glass-scroll {
+    scroll-behavior: auto !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

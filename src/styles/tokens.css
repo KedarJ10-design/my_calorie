@@ -1,0 +1,109 @@
+/* ==========================================================================
+   My Calorie Design Tokens — WCAG-AA Obsidian Dark & Warm Alabaster Light
+   Crystal-Clear Translucent Glass Surfaces · Strictly Zero Color Gradients
+   ========================================================================== */
+
+:root,
+html.dark {
+  color-scheme: dark;
+
+  /* Refined OLED Obsidian Canvas */
+  --apple-bg: #050507;
+
+  /* Frosted Glass Surface Materials (high readability) */
+  --glass-card-bg: rgba(24, 24, 30, 0.72);
+  --glass-card-bg-hover: rgba(34, 34, 42, 0.8);
+  --glass-surface-bg: rgba(255, 255, 255, 0.065);
+  --glass-pill-bg: rgba(255, 255, 255, 0.09);
+  --glass-pill-bg-hover: rgba(255, 255, 255, 0.15);
+  --glass-bar-bg: rgba(18, 18, 24, 0.78);
+  --glass-sheet-bg: rgba(22, 22, 28, 0.92);
+
+  /* Specular Glass Borders & Edge Reflections */
+  --glass-border: rgba(255, 255, 255, 0.14);
+  --glass-border-subtle: rgba(255, 255, 255, 0.09);
+  --glass-border-strong: rgba(255, 255, 255, 0.24);
+  --glass-specular-top: rgba(255, 255, 255, 0.2);
+  --glass-specular-bottom: rgba(255, 255, 255, 0.04);
+
+  /* Solid Surface Fallbacks */
+  --apple-card: #18181e;
+  --apple-card-elevated: #26262e;
+  --apple-fill-active: #3a3a44;
+  --apple-separator: rgba(255, 255, 255, 0.1);
+  --apple-hairline: rgba(255, 255, 255, 0.12);
+
+  /* WCAG-AA Verified Dark Mode Labels */
+  --apple-label: #f5f5f7;
+  --apple-label-secondary: #a8a8b3;
+  --apple-label-tertiary: #8e8e98;
+
+  /* Apple Fitness & System Accents */
+  --fitness-move: #fa114f;
+  --fitness-move-track: rgba(250, 17, 79, 0.22);
+  --fitness-exercise: #92e82a;
+  --fitness-exercise-track: rgba(146, 232, 42, 0.2);
+  --fitness-stand: #00d4ff;
+  --fitness-stand-track: rgba(0, 212, 255, 0.2);
+
+  --apple-blue: #0a84ff;
+  --apple-green: #30d158;
+  --apple-orange: #ff9f0a;
+  --apple-purple: #bf5af2;
+  --apple-red: #ff453a;
+  --apple-yellow: #ffd60a;
+
+  /* Continuous Apple Corner Radii */
+  --radius-card: 24px;
+  --radius-sheet: 28px;
+  --radius-control: 14px;
+}
+
+html.light {
+  color-scheme: light;
+
+  /* Warm Alabaster Editorial Canvas */
+  --apple-bg: #ece9e2;
+
+  /* Warm Frosted Light Surfaces */
+  --glass-card-bg: rgba(255, 255, 255, 0.84);
+  --glass-card-bg-hover: rgba(255, 255, 255, 0.94);
+  --glass-surface-bg: rgba(239, 236, 228, 0.82);
+  --glass-pill-bg: rgba(24, 24, 27, 0.06);
+  --glass-pill-bg-hover: rgba(24, 24, 27, 0.11);
+  --glass-bar-bg: rgba(255, 255, 255, 0.88);
+  --glass-sheet-bg: rgba(255, 255, 255, 0.97);
+
+  /* Crisp Editorial Hairlines */
+  --glass-border: rgba(28, 25, 23, 0.11);
+  --glass-border-subtle: rgba(28, 25, 23, 0.08);
+  --glass-border-strong: rgba(28, 25, 23, 0.2);
+  --glass-specular-top: rgba(255, 255, 255, 0.9);
+  --glass-specular-bottom: rgba(28, 25, 23, 0.04);
+
+  --apple-card: #ffffff;
+  --apple-card-elevated: #f3f0e8;
+  --apple-fill-active: #e4e0d5;
+  --apple-separator: rgba(28, 25, 23, 0.1);
+  --apple-hairline: rgba(28, 25, 23, 0.12);
+
+  /* WCAG-AA Verified Light Mode Ink */
+  --apple-label: #18181b;
+  --apple-label-secondary: #52525b;
+  --apple-label-tertiary: #555560;
+
+  /* High-Contrast Light Accents (WCAG-AA verified on frosted alabaster) */
+  --fitness-move: #d90b43;
+  --fitness-move-track: rgba(217, 11, 67, 0.16);
+  --fitness-exercise: #2f7a00;
+  --fitness-exercise-track: rgba(47, 122, 0, 0.16);
+  --fitness-stand: #007fa3;
+  --fitness-stand-track: rgba(0, 127, 163, 0.16);
+
+  --apple-blue: #0066cc;
+  --apple-green: #157a30;
+  --apple-orange: #b55800;
+  --apple-purple: #8930b8;
+  --apple-red: #d1242f;
+  --apple-yellow: #a16207;
+}

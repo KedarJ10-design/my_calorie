@@ -1,0 +1,83 @@
+---
+import { ClientRouter } from "astro:transitions";
+import "@/styles/global.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = "My Calorie — Fitness & Nutrition",
+  description = "My Calorie — Apple Fitness-inspired Indian & global AI calorie, macro, sleep, and workout tracker.",
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="My Calorie" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" src="/vendor/liquid-glass.js"></script>
+    <script is:inline>
+      (function () {
+        function applyStudioPrefs(targetDoc) {
+          var doc = targetDoc || document;
+          var root = doc.documentElement;
+          try {
+            var savedTheme =
+              window.localStorage.getItem("my_calorie_theme_v1") ||
+              window.localStorage.getItem("journable_theme_v1");
+            var isLight = savedTheme === "light";
+            root.classList.toggle("light", isLight);
+            root.classList.toggle("dark", !isLight);
+            var savedCalm =
+              window.localStorage.getItem("my_calorie_calm_v1") ??
+              window.localStorage.getItem("journable_calm_v1");
+            if (savedCalm === "true") {
+              root.dataset.calm = "true";
+            } else {
+              delete root.dataset.calm;
+            }
+            var themeMeta = doc.querySelector('meta[name="theme-color"]');
+            if (themeMeta) {
+              themeMeta.setAttribute("content", isLight ? "#ece9e2" : "#000000");
+            }
+          } catch (e) {}
+        }
+        applyStudioPrefs(document);
+        if (!window.__myCaloriePrefsBound) {
+          window.__myCaloriePrefsBound = true;
+          document.addEventListener("astro:before-swap", function (ev) {
+            if (ev && ev.newDocument) {
+              applyStudioPrefs(ev.newDocument);
+            }
+          });
+          document.addEventListener("astro:after-swap", function () {
+            applyStudioPrefs(document);
+          });
+        }
+      })();
+    </script>
+    <ClientRouter />
+  </head>
+  <body class="bg-black text-white antialiased selection:bg-[#0A84FF]/30 selection:text-white">
+    <slot />
+  </body>
+</html>

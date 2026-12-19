@@ -1,0 +1,39 @@
+app = "my-calorie"
+primary_region = "bom"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  NODE_ENV = "production"
+  HOST = "0.0.0.0"
+  PORT = "3000"
+  DATA_DIR = "/data"
+  TRUST_PROXY = "true"
+  TRUST_PROXY_HOPS = "1"
+  ALLOW_DEMO_QUICK_LOGIN = "false"
+  ALLOW_DEFAULT_PINS = "false"
+  GEMINI_MODEL = "gemini-3.5-flash-lite"
+
+[mounts]
+  source = "my_calorie_data"
+  destination = "/data"
+
+[http_service]
+  internal_port = 3000
+  force_https = true
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    interval = "30s"
+    timeout = "5s"
+    grace_period = "15s"
+    method = "GET"
+    path = "/api/v1/health"
+
+[[vm]]
+  memory = "512mb"
+  cpu_kind = "shared"
+  cpus = 1

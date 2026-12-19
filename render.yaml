@@ -1,0 +1,41 @@
+services:
+  - type: web
+    name: my-calorie
+    runtime: docker
+    healthCheckPath: /api/v1/health
+    autoDeploy: true
+    disk:
+      name: my-calorie-data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: PORT
+        value: "3000"
+      - key: DATA_DIR
+        value: /data
+      - key: TRUST_PROXY
+        value: "true"
+      - key: TRUST_PROXY_HOPS
+        value: "1"
+      - key: ALLOW_DEMO_QUICK_LOGIN
+        value: "false"
+      - key: ALLOW_DEFAULT_PINS
+        value: "false"
+      - key: AUTH_SECRET
+        generateValue: true
+      - key: ALLOWED_ORIGINS
+        sync: false
+      - key: USER1_PIN
+        sync: false
+      - key: USER2_PIN
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: OPENAI_API_KEY
+        sync: false

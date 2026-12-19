@@ -1,0 +1,24 @@
+---
+import AppLayout from "@/layouts/AppLayout.astro";
+import { ProfilePickerIsland } from "@/components/studio/ProfilePickerIsland";
+import { getPublicMembers, getUserFromRequestAsync, isDemoQuickLoginEnabled } from "@/lib/auth";
+import { getConfiguredAiSummary } from "@/lib/ai/gateway";
+
+export const prerender = false;
+
+const currentUser = await getUserFromRequestAsync(Astro.request, Astro.cookies);
+const members = getPublicMembers();
+const aiStatus = getConfiguredAiSummary();
+const allowDemoQuickLogin = isDemoQuickLoginEnabled();
+---
+
+<AppLayout title="Welcome — My Calorie">
+  <ProfilePickerIsland
+    client:load
+    initialUser={currentUser}
+    members={members}
+    aiLive={aiStatus.live_ai_available}
+    aiProvider={aiStatus.active_primary}
+    allowDemoQuickLogin={allowDemoQuickLogin}
+  />
+</AppLayout>

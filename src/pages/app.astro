@@ -1,0 +1,17 @@
+---
+import AppLayout from "@/layouts/AppLayout.astro";
+import { TrackerAppIsland } from "@/components/studio/TrackerAppIsland";
+import { getPublicMembers, getUserFromRequestAsync } from "@/lib/auth";
+
+export const prerender = false;
+
+const currentUser = await getUserFromRequestAsync(Astro.request, Astro.cookies);
+if (!currentUser) {
+  return Astro.redirect("/");
+}
+const members = getPublicMembers();
+---
+
+<AppLayout title="Daily Tracker — My Calorie">
+  <TrackerAppIsland client:load initialUser={currentUser} initialMembers={members} />
+</AppLayout>
