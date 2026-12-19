@@ -6,6 +6,7 @@ import {
   createSessionToken,
   getPublicMembers,
   getRawSessionTokenFromRequest,
+  isMemberUsingBlockedDefaultPin,
   revokeSessionTokenAsync,
 } from "@/lib/auth";
 import { readBodyWithByteLimit, verifySameOrigin } from "@/lib/security/origin";
@@ -54,6 +55,16 @@ export const POST: APIRoute = async ({ request, cookies, clientAddress }) => {
           status: 429,
           headers: { "Retry-After": String(rateCheck.retryAfterSec) },
         }
+      );
+    }
+
+    if (isMemberUsingBlockedDefaultPin(parsed.data.username)) {
+      return Response.json(
+        {
+          error:
+            "Default PINs are disabled in production. Set custom USER1_PIN and USER2_PIN (4+ chars) in Vercel Environment Variables and redeploy.",
+        },
+        { status: 401 }
       );
     }
 

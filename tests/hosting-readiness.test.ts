@@ -69,6 +69,8 @@ describe("My Calorie Hosting Readiness, Rebrand & Red-Team Controls", () => {
       )
     );
     expect(blockedRes.status).toBe(401);
+    const blockedBody = (await blockedRes.json()) as { error?: string };
+    expect(blockedBody.error).toMatch(/Default PINs are disabled in production/i);
 
     const allowedCustom = await loginPost(
       ctx(

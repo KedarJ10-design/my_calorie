@@ -1,18 +1,16 @@
 import path from "path";
 
 function readStaticImportMetaEnv(key: string): string | undefined {
+  // Intentionally omit secrets (AUTH_SECRET, USER*_PIN, GEMINI_API_KEY, OPENAI_API_KEY,
+  // DATABASE_URL, POSTGRES_URL) so Vite never statically inlines local .env secrets into bundles.
   try {
     switch (key) {
-      case "AUTH_SECRET":
-        return import.meta.env.AUTH_SECRET;
       case "USER1_ID":
         return import.meta.env.USER1_ID;
       case "USER1_NAME":
         return import.meta.env.USER1_NAME;
       case "USER1_USERNAME":
         return import.meta.env.USER1_USERNAME;
-      case "USER1_PIN":
-        return import.meta.env.USER1_PIN;
       case "USER1_AVATAR":
         return import.meta.env.USER1_AVATAR;
       case "USER2_ID":
@@ -21,8 +19,6 @@ function readStaticImportMetaEnv(key: string): string | undefined {
         return import.meta.env.USER2_NAME;
       case "USER2_USERNAME":
         return import.meta.env.USER2_USERNAME;
-      case "USER2_PIN":
-        return import.meta.env.USER2_PIN;
       case "USER2_AVATAR":
         return import.meta.env.USER2_AVATAR;
       case "NODE_ENV":
@@ -31,12 +27,8 @@ function readStaticImportMetaEnv(key: string): string | undefined {
         return import.meta.env.TRUST_PROXY;
       case "AI_PRIMARY_PROVIDER":
         return import.meta.env.AI_PRIMARY_PROVIDER;
-      case "GEMINI_API_KEY":
-        return import.meta.env.GEMINI_API_KEY;
       case "GEMINI_MODEL":
         return import.meta.env.GEMINI_MODEL;
-      case "OPENAI_API_KEY":
-        return import.meta.env.OPENAI_API_KEY;
       case "OPENAI_TEXT_MODEL":
         return import.meta.env.OPENAI_TEXT_MODEL;
       case "OPENAI_VISION_MODEL":
@@ -61,10 +53,6 @@ function readStaticImportMetaEnv(key: string): string | undefined {
         return import.meta.env.APP_VERSION;
       case "PUBLIC_SITE_URL":
         return import.meta.env.PUBLIC_SITE_URL;
-      case "DATABASE_URL":
-        return import.meta.env.DATABASE_URL;
-      case "POSTGRES_URL":
-        return import.meta.env.POSTGRES_URL;
       case "VERCEL":
         return import.meta.env.VERCEL;
       case "VERCEL_ENV":

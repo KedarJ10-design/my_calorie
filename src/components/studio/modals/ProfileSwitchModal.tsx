@@ -93,8 +93,7 @@ export function ProfileSwitchModal() {
   };
 
   const handlePinChange = (raw: string) => {
-    const cleaned = raw.replace(/\s+/g, "").slice(0, 32);
-    setPin(cleaned);
+    setPin(raw.slice(0, 32));
     setError(null);
   };
 
@@ -218,11 +217,10 @@ export function ProfileSwitchModal() {
                 ref={pinInputRef}
                 id="switch-pin"
                 type="password"
-                inputMode="numeric"
                 autoComplete="one-time-code"
                 value={pin}
                 onChange={(e) => handlePinChange(e.target.value)}
-                placeholder="Enter PIN"
+                placeholder="Enter PIN or password"
                 className="ios-glass-input h-10 w-full rounded-[12px] pl-10 pr-3 text-[13px] tracking-widest text-white placeholder:tracking-normal placeholder:text-[#8E8E98] focus:outline-none"
               />
             </div>

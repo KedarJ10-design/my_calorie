@@ -218,6 +218,20 @@ function pruneRevokedSessions(nowSec: number): void {
   }
 }
 
+export function isMemberUsingBlockedDefaultPin(usernameOrId: string): boolean {
+  if (!areDefaultPinsBlocked()) return false;
+  const needle = usernameOrId.trim().toLowerCase();
+  const member = getConfiguredMembers().find(
+    (m) => m.username.toLowerCase() === needle || m.id.toLowerCase() === needle
+  );
+  if (!member) return false;
+  return (
+    member.pin === DEFAULT_USER1_PIN ||
+    member.pin === DEFAULT_USER2_PIN ||
+    member.pin.length < 4
+  );
+}
+
 export function verifyMemberCredentials(usernameOrId: string, pin: string): AuthUser | null {
   const needle = usernameOrId.trim().toLowerCase();
   const member = getConfiguredMembers().find(

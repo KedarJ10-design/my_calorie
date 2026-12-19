@@ -170,8 +170,7 @@ export function ProfilePickerIsland({
   };
 
   const handlePinChange = (raw: string) => {
-    const cleaned = raw.replace(/\s+/g, "").slice(0, 32);
-    setPin(cleaned);
+    setPin(raw.slice(0, 32));
     setError(null);
   };
 
@@ -369,11 +368,10 @@ export function ProfilePickerIsland({
                     ref={pinInputRef}
                     id="custom-pin"
                     type="password"
-                    inputMode="numeric"
                     autoComplete="one-time-code"
                     value={pin}
                     onChange={(e) => handlePinChange(e.target.value)}
-                    placeholder="4-digit PIN"
+                    placeholder="Enter PIN or password"
                     className="ios-glass-input h-11 w-full rounded-[14px] pl-10 pr-3.5 text-[15px] font-medium tracking-widest text-white placeholder:tracking-normal placeholder:text-[#8E8E98] focus:outline-none"
                     autoFocus
                     required
